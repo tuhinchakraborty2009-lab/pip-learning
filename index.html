@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip Learning Shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm and warm, a school book shelf for a child and her grown-ups.
+   IDEA: a picture-book shelf: subjects are coloured spines, chapters are books, levels are steps up a ladder.
+   PICTURE: real worksheet pages (thumbnails) are the picture on every chapter screen; Pip the star leads.
+   COLOUR and TYPE: warm paper, ink, one colour per subject (same as the worksheets); Andika, a learner font.
+   LAYOUT: one column on phones; tiles and level cards in a grid on wider screens. */
+:root{color-scheme:light dark;--bg:light-dark(#fdf6e3,#1b1a17);--card:light-dark(#ffffff,#26241f);--ink:light-dark(#1f2937,#f3efe6);--soft:light-dark(#6b7280,#a8a29e);--line:light-dark(#e7e0cf,#3a372f);--acc:#ea580c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,'Noto Sans Devanagari',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.hide{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:16px max(4vw,16px) 70px}
+header{display:flex;align-items:center;gap:12px;padding:8px 0 14px}
+header .pip{width:54px;flex:none}
+header h1{font-size:clamp(24px,5vw,34px);line-height:1.05;margin:0}
+header .tag{color:var(--soft);font-size:15px}
+.crumbs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 14px;font-size:15px}
+.crumbs button{background:none;border:0;color:var(--acc);font-weight:700;padding:6px 2px;cursor:pointer;min-height:40px}
+h2{font-size:clamp(24px,4.5vw,34px);line-height:1.1;margin:6px 0 6px;text-wrap:balance}
+h3{font-size:20px;margin:0}
+.sub{color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:14px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:130px;border-top:10px solid var(--c,#999)}
+.tile:hover,.tile:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.tile .ic{font-size:44px;line-height:1}
+.tile b{font-size:22px}
+.steps{display:flex;gap:4px}.steps i{width:22px;height:8px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--c)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:15px}
+.how b{display:block;font-size:17px}
+@media(max-width:600px){.how{grid-template-columns:1fr}}
+.lvl{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin:14px 0}
+.lvl-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lvl-n{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.shelf{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 6px;scroll-snap-type:x mandatory}
+.shelf a,.shelf button{flex:none;scroll-snap-align:start;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;padding:0;cursor:pointer;display:block}
+.shelf img{display:block;width:118px;height:167px;object-fit:cover}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;border:0;border-radius:14px;padding:10px 18px;min-height:46px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.vid{background:var(--c)}
+.btn:focus-visible,.tile:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.empty{color:var(--soft);font-size:15px;padding:6px 0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin:14px 0}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.drop{border:3px dashed var(--line);border-radius:18px;padding:16px;text-align:center;color:var(--soft)}
+.prog{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:12px}
+.spin{width:22px;height:22px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--acc);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.err{color:#b91c1c;font-weight:700}
+.preview{display:flex;gap:12px;overflow-x:auto;padding:10px 2px;scroll-snap-type:x mandatory}
+.pv{flex:none;scroll-snap-align:start;width:238px;height:337px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff;position:relative;cursor:zoom-in}
+.pv .ws-page{transform:scale(.2997);transform-origin:0 0}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--line)}
+.badge.ok{background:#dcfce7;color:#166534}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(20,18,14,.75);display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}
+.ov .box{background:var(--bg);border-radius:24px;width:min(100%,560px);max-height:100%;overflow:auto;padding:14px;position:relative}
+.ov .close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;z-index:2}
+#vid video{width:100%;max-height:78vh;border-radius:16px;background:#000;display:block}
+.scene{min-height:min(72vh,560px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px 8px 10px}
+.scene .big{font-size:clamp(90px,28vw,150px);line-height:1}
+.scene .cap{font-size:clamp(26px,7vw,38px);font-weight:700;line-height:1.2;text-wrap:balance}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;width:100%}
+.qopts button{background:var(--card);border:4px solid var(--line);border-radius:22px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-weight:700;font-size:20px}
+.qopts button.ok{border-color:#16a34a;background:#dcfce7;color:#111}.qopts button.dim{opacity:.4}
+.qopts .e{font-size:64px;line-height:1}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+#zoom .box{width:min(100%,820px)}
+#zoomIn{width:100%;overflow:hidden}
+footer{margin-top:40px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="pip" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 4 L45 26 L68 27 L50 42 L56 66 L36 53 L16 66 L22 42 L4 27 L27 26 Z" fill="#fde68a" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="36" r="3" fill="#1f2937"/><circle cx="42" cy="36" r="3" fill="#1f2937"/><path d="M30 44 Q36 49 42 44" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/></svg>
+    <div><h1>Pip Learning Shelf</h1><div class="tag">Bite-sized worksheets and videos, one small step at a time</div></div>
+  </header>
+  <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+  <main id="view"></main>
+  <footer>Worksheets print on A4. Read every question aloud; she answers by pointing, circling or ticking.</footer>
+</div>
+
+<div class="ov hide" id="vid" role="dialog" aria-modal="true" aria-label="Video"><div class="box"><button class="close" id="vidClose" aria-label="Close">×</button><div id="vidIn"></div></div></div>
+<div class="ov hide" id="pdfv" role="dialog" aria-modal="true" aria-label="Worksheets"><div class="box" style="width:min(100%,820px)"><button class="close" id="pdfClose" aria-label="Close">×</button>
+<div class="row" style="margin:0 52px 10px 0"><b id="pdfTitle"></b></div><div class="row" style="margin:0 0 10px"><button class="btn" id="pdfSave">⬇ Save PDF</button><span id="pdfHint" style="font-size:14px;color:#6b7280;align-self:center">To save a copy, sign in to Claude.</span></div>
+<p class="sub" id="pdfMsg" aria-live="polite" style="margin:0 0 8px"></p><div id="pdfPages"></div></div></div>
+<div class="ov hide" id="zoom" role="dialog" aria-modal="true" aria-label="Worksheet"><div class="box"><button class="close" id="zoomClose" aria-label="Close">×</button><div id="zoomIn"></div></div></div>
+
+<script src="sheets.js"></script>
+<script src="gen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
